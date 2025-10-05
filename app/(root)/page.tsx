@@ -4,8 +4,15 @@ import Link from "next/link";
 import Image from "next/image";
 import {dummyInterviews} from "@/constants";
 import InterviewCard from "@/components/InterviewCard";
+import { redirect } from 'next/navigation'
+import { getCurrentUser } from '@/lib/action/auth.action'
 
-const Page = () => {
+const Page = async () => {
+    const user = await getCurrentUser()
+    
+    if (!user) {
+        redirect('/sign-in')
+    }
     return (
         <>
             <section className="card-cta">
